@@ -12,17 +12,15 @@ def get_filepath() -> str:
 
 def collect_stats(file_object) -> dict[str, StationStats]:
     stats: dict[str, StationStats] = {}
+    get_stat = stats.get
 
     for line in file_object:
-        line = line.rstrip("\n")
-        if not line or line.startswith("#"):
-            continue
-
         station, temperature_str = line.split(";", 1)
         temperature = float(temperature_str)
 
-        if station in stats:
-            stats[station].update(temperature)
+        st = get_stat(station)
+        if st is not None:
+            st.update(temperature)
         else:
             st = StationStats()
             st.update(temperature)

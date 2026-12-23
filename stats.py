@@ -2,6 +2,8 @@ import math
 
 
 class StationStats:
+    __slots__ = ("_min", "_max", "_sum", "_count")
+
     def __init__(self) -> None:
         self._min: float = float("inf")
         self._max: float = float("-inf")
