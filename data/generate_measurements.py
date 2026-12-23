@@ -1,7 +1,7 @@
 """Генератор входных данных для задачи «Миллиард строк».
 
 Использование:
-    python generate_measurements.py N [-o measurements.txt] [--seed 42]
+    python generate_measurements.py N [-o measurements_1.txt] [--seed 42]
 
 Каждая строка файла имеет вид ``<станция>;<температура>``, где температура —
 число от -99.9 до 99.9 ровно с одним знаком после точки. Кодировка UTF-8,
