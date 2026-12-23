@@ -97,6 +97,7 @@ def print_sort_stats(stats: dict[bytes, StationStats]) -> None:
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
     filepath = get_filepath()
     stats = collect_stats_parallel(filepath)
     print_sort_stats(stats)
